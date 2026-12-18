@@ -1,0 +1,567 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UPGB Stock Statement Portal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#23313d;font:14px Arial}header{background:linear-gradient(115deg,#073b63 0%,#0b5b79 58%,#13745e 100%);color:white;padding:13px max(16px,calc((100% - 1120px)/2));border-bottom:4px solid #d6a642;box-shadow:0 3px 12px #18364b26}.brand{display:flex;align-items:center;gap:18px}.brandlogo{width:245px;max-width:42%;height:auto;background:#fff;padding:7px 10px;border-radius:5px}.brandtext h1{margin:0;font-size:21px;letter-spacing:.8px}.brandtext p{margin:5px 0 3px;color:#e0edf4;font-size:12px}.tagline{font-size:11px;color:#f5d98f;font-weight:bold}main{max-width:1120px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:370px 1fr;gap:16px}.panel,.paper{background:white;border:1px solid #cbd4dc;border-radius:8px;padding:16px}.panel h2{color:#17466a;font-size:17px;margin:0 0 12px}h3{font-size:14px;color:#17466a;margin:16px 0 8px}label{display:block;font-size:12px;font-weight:bold;margin:8px 0 4px}input{width:100%;padding:8px;border:1px solid #bdc9d3;border-radius:4px;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.items{display:grid;grid-template-columns:1.5fr .7fr .7fr;gap:5px}.hint{font-size:11px;color:#64748b}.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}button{border:0;border-radius:5px;padding:11px 14px;font-weight:bold;cursor:pointer}.primary{background:#17466a;color:white}.secondary{background:#e8edf2;color:#23313d}.bank{text-align:right;color:#17466a;font-weight:bold;font-size:11px}.paper h2{text-align:center;font-size:14px;text-decoration:underline;margin:4px 0}.period{text-align:center;font-size:11px;font-weight:bold;margin-bottom:8px}.meta{display:grid;grid-template-columns:1fr 1fr;border:1px solid #666;font-size:10px}.meta div{padding:6px;border-bottom:1px solid #888;min-height:25px}.meta div:nth-child(odd){border-right:1px solid #888}.meta input{border:0;border-bottom:1px dotted #888;border-radius:0;padding:1px;font-size:10px}.stock{width:100%;border-collapse:collapse;font-size:10px}.stock th,.stock td{border:1px solid #777;padding:4px 3px}.stock th{background:#edf1f4;text-align:center}.stock td input{border:0;border-radius:0;padding:1px;font-size:10px;min-width:0}.stock td:first-child{text-align:center;width:6%}.stock td:nth-child(2){width:37%}.stock td:nth-child(3){width:20%}.stock td:nth-child(4){width:12%}.stock td:nth-child(5){width:25%}.num{text-align:right}.summary td{font-weight:bold}.summary td:first-child{text-align:right}.cert,.bottom{border:1px solid #777;padding:8px;font-size:10px}.bottom{border-top:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:125px}.sign{margin-top:25px}.foot{font-size:9px;color:#555;margin-top:7px}@media(max-width:800px){main{grid-template-columns:1fr}.brand{align-items:flex-start;gap:10px}.brandlogo{width:145px;max-width:40%}.brandtext h1{font-size:17px}}@media print{body{background:white}header,.panel,.noprint{display:none!important}main{display:block;margin:0;padding:0}.paper{border:0;padding:0}.stock{font-size:9px}.stock th,.stock td{padding:3px}}
+
+#loginGate{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#073b63,#13745e);display:flex;align-items:center;justify-content:center;padding:12px;overflow-y:auto}#loginGate .login-card{max-height:calc(100vh - 24px);overflow-y:auto;margin:auto}
+.login-card{width:min(420px,100%);background:#fff;border-radius:14px;padding:26px;box-shadow:0 18px 55px #001b2b66}
+.login-card h2{margin:0 0 6px;color:#17466a;font-size:22px}.login-card p{color:#64748b;font-size:13px;line-height:1.5}
+.login-card label{margin-top:13px}.login-card input{padding:11px;font-size:15px}
+.login-card button{width:100%;margin-top:15px}.login-logo{display:block;width:170px;max-width:65%;margin:0 auto 16px}
+.login-error{color:#b42318!important;min-height:18px;font-weight:bold}
+#profileUpdateBox{display:none;position:fixed;inset:0;z-index:10002;background:#071d2dcc;align-items:center;justify-content:center;padding:18px}
+#profileUpdateBox .login-card{max-width:450px;max-height:92vh;overflow:auto}
+#changePasswordBox{display:none;position:fixed;inset:0;z-index:10000;background:#071d2dcc;align-items:center;justify-content:center;padding:18px}
+#changePasswordBox .login-card{max-width:430px}
+#firstSetupBox,#forgotBox,#adminResetBox{display:none;position:fixed;inset:0;z-index:10001;background:#071d2dcc;align-items:center;justify-content:center;padding:18px}
+#firstSetupBox .login-card,#forgotBox .login-card,#adminResetBox .login-card{max-width:430px}
+.userbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px 14px;background:#eaf0f4;font-size:12px}
+.userbar button{padding:7px 10px}
+@media print{#loginGate,#changePasswordBox,#firstSetupBox,#forgotBox,#adminResetBox,#profileUpdateBox,#historyBox,.userbar{display:none!important}}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#073b63">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="UPGB Stock Portal">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head><body>
+<div id="loginGate">
+ <div class="login-card">
+  <img class="login-logo" src="https://upload.wikimedia.org/wikipedia/commons/2/24/Upgb_logo.png" alt="UPGB">
+  <h2>UPGB DP Portal Login</h2>
+  <p>Login using your Employee Code (EC Number) and password.</p>
+  <label for="loginEC">User ID – EC Number</label><input id="loginEC" autocomplete="username" placeholder="Enter EC number" minlength="4" maxlength="6" inputmode="numeric" pattern="[0-9]{4,6}" title="EC number must be 4 to 6 digits">
+  <label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter password">
+  <button class="primary" onclick="loginUser()">Login</button><p style="text-align:center;margin:10px 0 0"><a href="#" onclick="openForgotBox();return false">Forgot Password?</a></p><p style="text-align:center;margin:8px 0 0"><a href="#" onclick="openAdminResetBox();return false">Admin Password Reset</a></p>
+  <p id="loginError" class="login-error"></p>
+  <p class="hint">Location is requested only when you generate the PDF. Login does not require location permission.</p>
+  <p class="hint">Initial password: <b>Bank@123</b>. Change it after login.</p>
+<div style="text-align:center;margin-top:14px">
+ <button type="button" id="loginHelpButton" class="secondary" onclick="openLoginHelp()" style="width:auto;min-width:76px;padding:6px 12px;margin-top:8px;font-size:11px">Help</button>
+</div>
+<div id="developerFooter" style="text-align:center;padding:9px 4px 2px;color:#64748b;font-size:10px;line-height:1.35;border-top:1px solid #e5eaf0;margin-top:10px">
+  <div>Created or developed by</div>
+  <strong style="font-size:12px;color:#17466a">Sudhanshu Sagar</strong>
+  <div style="margin-top:2px">Portal Version: <strong>v1.0.1</strong></div>
+</div>
+
+ </div>
+</div>
+<div id="changePasswordBox">
+ <div class="login-card">
+  <h2>Change Password</h2>
+  <p>Set a new password for this EC user on this browser/device.</p>
+  <label>Current Password</label><input id="oldPass" type="password" autocomplete="current-password">
+  <label>New Password</label><input id="newPass" type="password" autocomplete="new-password">
+  <label>Confirm New Password</label><input id="confirmPass" type="password" autocomplete="new-password">
+  <button class="primary" onclick="saveNewPassword()">Save New Password</button>
+  <button class="secondary" onclick="closePasswordBox()">Cancel</button>
+  <p id="changeError" class="login-error"></p>
+ </div>
+</div>
+<div id="profileUpdateBox">
+ <div class="login-card">
+  <h2>Profile Update</h2>
+  <p>Update any details you want. All profile fields are optional; enter your current login password to verify and save changes.</p>
+  <label>Employee Name</label><input id="profileEmployeeName" type="text" autocomplete="name" placeholder="Enter employee name">
+  <label>Employee EC Number</label><input id="profileEmployeeEC" type="text" readonly>
+  <label>SOL ID (4 digits)</label><input id="profileSOL" type="text" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit SOL ID">
+  <label>New Date of Birth</label><input id="profileNewDOB" type="date" autocomplete="bday">
+  <label>Current Password (for verification)</label><input id="profileVerifyPass" type="password" autocomplete="current-password" placeholder="Enter current login password">
+  <button class="primary" onclick="saveProfileUpdate()">Verify & Update Profile</button>
+  <button class="secondary" onclick="closeProfileUpdate()">Cancel</button>
+  <p id="profileUpdateError" class="login-error"></p>
+ </div>
+</div>
+
+<div id="historyBox" style="display:none;position:fixed;inset:0;z-index:10003;background:#071d2dcc;align-items:center;justify-content:center;padding:14px">
+ <div class="login-card" style="width:min(760px,100%);max-height:92vh;overflow:auto">
+  <h2>Generated History – Account Wise</h2>
+  <p>Saved statements for your EC number. Search by CC Account Number.</p>
+  <label>Search / Filter by CC Account Number</label>
+  <input id="historyAccountFilter" inputmode="numeric" placeholder="Enter account number or leave blank for all accounts" oninput="renderHistory()">
+  <div id="historySummary" class="hint" style="margin:10px 0"></div>
+  <div id="historyRecords"></div>
+  <button class="secondary" onclick="closeHistoryBox()" style="width:100%;margin-top:12px">Close</button>
+ </div>
+</div>
+
+<div id="adminResetBox">
+ <div class="login-card">
+  <h2>Admin Password Reset</h2>
+  <p>Enter the employee EC Number and authorised Admin Password. The employee password will be reset to the default password.</p>
+  <label>Employee EC Number (4–6 digits)</label><input id="adminResetEC" inputmode="numeric" maxlength="6" placeholder="Enter employee EC number">
+  <label>Admin Password</label><input id="adminResetPass" type="password" autocomplete="current-password" placeholder="Enter admin password">
+  <button class="primary" onclick="adminResetEmployeePassword()">Reset to Default Password</button>
+  <button class="secondary" onclick="closeAdminResetBox()">Cancel</button>
+  <p id="adminResetError" class="login-error"></p>
+ </div>
+</div>
+<div id="firstSetupBox">
+ <div class="login-card">
+  <h2>First-time Account Setup</h2>
+  <p>Enter your Date of Birth and create a new password. DOB will be used for password recovery.</p>
+  <label>Date of Birth</label><input id="setupDOB" type="date" autocomplete="bday">
+  <p class="hint">You can select your DOB from the calendar. It will be stored in DDMMYYYY format for verification.</p>
+  <label>New Password</label><input id="setupNewPass" type="password" autocomplete="new-password">
+  <label>Confirm New Password</label><input id="setupConfirmPass" type="password" autocomplete="new-password">
+  <button class="primary" onclick="completeFirstSetup()">Save DOB & Password</button>
+  <p id="setupError" class="login-error"></p>
+ </div>
+</div>
+<div id="forgotBox">
+ <div class="login-card">
+  <h2>Reset Password</h2>
+  <p>Enter your EC Number and registered Date of Birth to reset your password.</p>
+  <label>Employee Code (4–6 digits)</label><input id="forgotEC" inputmode="numeric" maxlength="6" placeholder="Enter EC number">
+  <label>Date of Birth</label><input id="forgotDOB" type="date" autocomplete="bday">
+  <label>New Password</label><input id="forgotNewPass" type="password" autocomplete="new-password">
+  <label>Confirm New Password</label><input id="forgotConfirmPass" type="password" autocomplete="new-password">
+  <button class="primary" onclick="resetPasswordWithDOB()">Reset Password</button>
+  <button class="secondary" onclick="closeForgotBox()">Cancel</button>
+  <p id="forgotError" class="login-error"></p>
+ </div>
+</div>
+<div id="appShell" style="display:none">
+<div class="userbar noprint"><span id="signedInAs"></span><button class="secondary" onclick="openProfileUpdate()">Profile Update</button><button class="secondary" onclick="openHistoryBox()">Generated History</button><button class="secondary" onclick="openPasswordBox()">Change Password</button><button class="secondary" onclick="logoutUser()">Logout</button></div>
+<header><div class="brand"><img class="brandlogo" src="https://upload.wikimedia.org/wikipedia/commons/2/24/Upgb_logo.png" alt="Uttar Pradesh Gramin Bank logo"><div class="brandtext"><h1>STOCK STATEMENT PORTAL</h1><p>Borrower-wise Stock Statement / Inventory Statement</p><span class="tagline">आपकी उन्नति, हमारा लक्ष्य</span></div></div></header>
+<div id="pwaInstallBar" style="display:none;max-width:1120px;margin:10px auto;padding:10px 14px;background:#e8f1f8;border:1px solid #c7d9e8;border-radius:10px;align-items:center;justify-content:space-between;gap:10px">
+  <span style="font-size:13px;color:#073b63;font-weight:600">Install UPGB Stock Portal on your mobile</span>
+  <button id="pwaInstallBtn" type="button" style="border:0;border-radius:7px;background:#073b63;color:#fff;padding:9px 15px;font-weight:700">Install App</button>
+</div>
+<main>
+<section class="panel"><h2>Statement Inputs</h2>
+<label>Borrower / Firm / Company Name</label><input id="borrower" value="ABC Traders"><label>Nature of Business</label>
+<select id="business" style="width:100%;padding:8px;border:1px solid #bdc9d3;border-radius:4px;font-size:13px">
+<option value="grocery">Kirana / Grocery / General Store</option><option value="hardware">Hardware / Building Materials</option><option value="medical">Medical Store / Pharmacy</option><option value="garments">Garments / Clothing</option><option value="electronics">Electronics / Electrical Goods</option><option value="auto">Automobile Spare Parts</option><option value="agri">Fertilizer / Seeds / Pesticides</option><option value="dairy">Dairy / Milk Products</option><option value="restaurant">Restaurant / Food Trading</option><option value="furniture">Furniture / Wood Products</option><option value="mobile">Mobile / Accessories</option><option value="general">Other / General Trading</option>
+</select>
+<label>Address</label><input id="address" value="Main Market, Jaynagra">
+<div class="grid"><div><label>Account No.</label><input id="account" value="CC-001"></div><div><label>Purpose of Loan</label><input id="purpose" value="Cash Credit"></div><div><label>Branch & Address</label><input id="branch" value="Jaynagra"></div><div><label>Region</label><input id="region" value="Balrampur"></div></div>
+<label>For the month / period of</label><input id="period" value="December 2026"><label>Location of shop / storage of stock</label><input id="location" value="Jaynagra">
+<h3>Goods / Stock (₹)</h3><p class="hint">Stock item descriptions are suggested automatically from the selected business. Verify, edit or replace them according to the borrower's actual stock. Enter quantity and rate; total value = quantity × rate.</p><div id="items"></div>
+<h3>Stock adjustments & DP</h3><div class="grid">
+<div><label>Obsolete / Old / Not Usable Stock (₹)</label><input id="obsolete" type="number" value="0"></div><div><label>Debtor for Goods (+) (₹)</label><input id="debtor" type="number" value="100000"></div><div><label>Creditor – Goods / FG / WIP (-) (₹)</label><input id="creditor" type="number" value="200000"></div><div><label>Margin (%)</label><input id="margin" type="number" value="25"></div><div><label>Sanctioned CC Limit (₹)</label><input id="limit" type="number" value="2500000"></div><div><label>Outstanding (₹), optional</label><input id="outstanding" type="number" value="1200000"></div></div>
+<h3>Branch verification</h3><div class="grid"><div><label>Value of Stock as per Branch Official (₹)</label><input id="branchvalue" type="number" value="0"></div><div><label>Value of Insurance (₹)</label><input id="insurance" type="number" value="0"></div><div><label>Insurance Expiry Date</label><input id="expiry" type="date"></div><div><label>Checked & Verified by</label><input id="verified"></div></div><label>Comments of Branch</label><input id="comments">
+<div class="actions"><button class="primary" onclick="generatePDF()">Generate / Save PDF</button><button class="secondary" onclick="resetForm()">Reset</button></div><p class="hint">In the print window, choose “Save as PDF”. The output follows the supplied UPGB form.</p></section>
+<section class="paper"><div class="bank"><img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Upgb_logo.png" alt="Uttar Pradesh Gramin Bank logo" style="width:190px;height:auto;display:block;margin-left:auto;margin-bottom:5px"><span style="font-size:8px;color:#17466a">Scheduled Bank Owned by Government</span></div><h2>STOCK STATEMENT / INVENTORY STATEMENT</h2><div class="period">FOR THE MONTH / PERIOD OF: <span id="vPeriod"></span></div>
+<div class="meta"><div>From:<br>Borrower/Firm/Company name: <b id="vBorrower"></b><br>Address: <span id="vAddress"></span><br><br>Account No.: <span id="vAccount"></span><br>Purpose of Loan: <span id="vPurpose"></span></div><div>To: Branch Manager<br><b>Uttar Pradesh Gramin Bank</b><br>Branch & Address: <span id="vBranch"></span><br><br>Region: <span id="vRegion"></span></div><div style="grid-column:1/-1">We hereby declare and certify that below are the particulars of goods/stocks held with us as on <span id="vPeriod2"></span>.</div><div style="grid-column:1/-1">Location of shop/storage of Stock: <span id="vLocation"></span></div></div>
+<table class="stock"><thead><tr><th>S.No</th><th>Description of Goods/Stock</th><th>Quantity of Goods/Stock</th><th>Rate in Rs</th><th>Total Value (₹) at Cost Price</th></tr></thead><tbody id="printItems"></tbody><tbody class="summary">
+<tr><td colspan="4">Grand Total</td><td class="num" id="vGrand"></td></tr><tr><td colspan="4">(-) Obsolete/Old/Not Usable Stock</td><td class="num" id="vObsolete"></td></tr><tr><td colspan="4">Total</td><td class="num" id="vTotal"></td></tr><tr><td colspan="4">(+) Debtor for Goods</td><td class="num" id="vDebtor"></td></tr><tr><td colspan="4">(-) Creditor (Goods/Finished Goods/Work in Progress)</td><td class="num" id="vCreditor"></td></tr><tr><td colspan="4">Net Stock</td><td class="num" id="vNet"></td></tr><tr><td colspan="4">(-) Margin (if any) – <span id="vMarginPct"></span>%</td><td class="num" id="vMargin"></td></tr><tr><td colspan="4">Drawing Power</td><td class="num" id="vDP"></td></tr></tbody></table>
+<div class="cert">This Stock statement report has shown the amount of ₹ <b id="vDPWords"></b> (Drawing Power).</div>
+<div class="bottom"><div><b>Borrower/Authorized signatory</b><br><br><br>For <span id="vBorrower2"></span><br>Proprietorship/Company/Firm<div class="sign">Signature: __________________</div></div><div><b>Comments of Branch:</b><br><span id="vComments"></span><br><br><b>Value of Stock as per Branch Official:</b> <span id="vBranchValue"></span><br><b>Value of Insurance:</b> <span id="vInsurance"></span><br><b>Insurance Expiry Date:</b> <span id="vExpiry"></span><br><b>Drawing Powers:</b> <span id="vDP2"></span></div><div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;padding-top:7px"><div><b>Checked & Verified by -</b><br><br>Officer (Name & Sign)<br>EC - __________</div><div style="text-align:right"><br><br>Branch Manager (Name & Sign)<br>EC - __________</div></div></div>
+<div class="foot">Prepared in the layout of the UPGB stock statement format supplied. UPGB logo source: Wikimedia Commons (CC BY 4.0). Subject to verification and applicable sanction terms / bank policy.</div>
+<div id="securityFooter" style="margin-top:12px;padding-top:7px;border-top:1px solid #777;font-size:9px;display:grid;grid-template-columns:1fr 1fr;gap:5px">
+ <div><b>Prepared / Generated by (EC No.):</b> <span id="pdfEC">Not logged in</span></div>
+ <div><b>Generation Date & Time:</b> <span id="pdfGeneratedAt">Not generated</span></div>
+ <div style="grid-column:1/-1"><b>Live Location (with user permission):</b> <span id="pdfLocation">Not captured</span></div>
+</div></section></main>
+<div class="noprint" style="max-width:1120px;margin:0 auto 18px;padding:0 14px;color:#52616d;font-size:11px;text-align:center">
+ Security verification: PDF includes logged-in EC number, generation time and browser location only when permission is granted.
+</div></div>
+<script>
+
+const AUTH_PREFIX='upgbdp_auth_v1_';
+let activeEC='';
+async function hashPassword(value){
+ const bytes=new TextEncoder().encode(value);
+ const digest=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function normalEC(value){return value.trim().toUpperCase().replace(/\s+/g,'');}
+function profileBanner(ec){
+ const p=readEmployeeProfile(ec);
+ return 'Logged in: '+(p.name?p.name+' | ':'')+'EC '+ec+(p.sol?' | SOL '+p.sol:'');
+}
+async function loginUser(){
+ const ec=normalEC($('loginEC').value), pass=$('loginPass').value;
+ if(!/^\d{4,6}$/.test(ec)){$('loginError').textContent='EC number must contain 4 to 6 digits.';return;}
+
+ $('loginError').textContent='';
+ if(!ec||!pass){$('loginError').textContent='Please enter EC number and password.';return;}
+ const key=AUTH_PREFIX+ec, saved=localStorage.getItem(key);
+ const supplied=await hashPassword(pass);
+ const initial=await hashPassword('Bank@123');
+ if(saved ? supplied!==saved : supplied!==initial){
+  $('loginError').textContent='Invalid EC number or password.';return;
+ }
+ if(!saved){
+  pendingSetupEC=ec;
+  $('setupDOB').value='';$('setupNewPass').value='';$('setupConfirmPass').value='';
+  $('setupError').textContent='';
+  $('firstSetupBox').style.display='flex';
+  return;
+ }
+ activeEC=ec;
+ sessionStorage.setItem('upgbdp_active_ec',ec);
+ $('signedInAs').textContent=profileBanner(ec);
+ $('loginGate').style.display='none';
+ $('appShell').style.display='block';
+ $('loginPass').value='';
+ $('loginError').textContent='';
+}
+async function completeFirstSetup(){
+ const ec=pendingSetupEC, dob=$('setupDOB').value, fresh=$('setupNewPass').value, confirm=$('setupConfirmPass').value;
+ if(!ec){$('setupError').textContent='Please restart login.';return;}
+ if(!dob){$('setupError').textContent='Please enter your Date of Birth.';return;}
+ if(!fresh||fresh.length<8){$('setupError').textContent='Password must be at least 8 characters.';return;}
+ if(fresh!==confirm){$('setupError').textContent='Passwords do not match.';return;}
+ const dobDDMMYYYY=dob.slice(8,10)+dob.slice(5,7)+dob.slice(0,4);
+ localStorage.setItem('upgbdp_dob_'+ec,await hashPassword('DOB:'+ec+':'+dobDDMMYYYY));
+ localStorage.setItem(AUTH_PREFIX+ec,await hashPassword(fresh));
+ pendingSetupEC='';
+ $('firstSetupBox').style.display='none';
+ activeEC=ec;sessionStorage.setItem('upgbdp_active_ec',ec);
+ $('signedInAs').textContent=profileBanner(ec);
+ $('loginGate').style.display='none';$('appShell').style.display='block';
+ $('loginPass').value='';
+}
+function openAdminResetBox(){
+ $('adminResetEC').value=$('loginEC').value;
+ $('adminResetPass').value='';
+ $('adminResetError').textContent='';
+ $('adminResetBox').style.display='flex';
+}
+function closeAdminResetBox(){$('adminResetBox').style.display='none';}
+async function adminResetEmployeePassword(){
+ const ec=normalEC($('adminResetEC').value), adminPass=$('adminResetPass').value;
+ if(!/^\d{4,6}$/.test(ec)){$('adminResetError').textContent='EC Number must contain 4 to 6 digits.';return;}
+ if(adminPass!=='az0303@ybl'){$('adminResetError').textContent='Invalid Admin Password.';return;}
+ localStorage.setItem(AUTH_PREFIX+ec,await hashPassword('Bank@123'));
+ $('adminResetError').style.color='#067647';
+ $('adminResetError').textContent='Password reset successfully to Bank@123. Employee can now login using the default password.';
+ $('loginEC').value=ec;
+ $('loginPass').value='';
+ setTimeout(closeAdminResetBox,2200);
+}
+function openForgotBox(){
+ $('forgotEC').value=$('loginEC').value;
+ $('forgotDOB').value='';$('forgotNewPass').value='';$('forgotConfirmPass').value='';
+ $('forgotError').textContent='';$('forgotBox').style.display='flex';
+}
+function closeForgotBox(){$('forgotBox').style.display='none';}
+async function resetPasswordWithDOB(){
+ const ec=normalEC($('forgotEC').value), dob=$('forgotDOB').value;
+ const fresh=$('forgotNewPass').value, confirm=$('forgotConfirmPass').value;
+ if(!/^\d{4,6}$/.test(ec)){$('forgotError').textContent='EC Number must contain 4 to 6 digits.';return;}
+ if(!dob){$('forgotError').textContent='Please enter your Date of Birth.';return;}
+ if(!fresh||fresh.length<8){$('forgotError').textContent='New password must be at least 8 characters.';return;}
+ if(fresh!==confirm){$('forgotError').textContent='Passwords do not match.';return;}
+ const storedDOB=localStorage.getItem('upgbdp_dob_'+ec);
+ if(!storedDOB){$('forgotError').textContent='DOB recovery is not registered for this EC on this browser/device.';return;}
+ const dobDDMMYYYY=dob.slice(8,10)+dob.slice(5,7)+dob.slice(0,4);
+ const enteredHash=await hashPassword('DOB:'+ec+':'+dobDDMMYYYY);
+ if(enteredHash!==storedDOB){$('forgotError').textContent='EC Number and Date of Birth do not match.';return;}
+ localStorage.setItem(AUTH_PREFIX+ec,await hashPassword(fresh));
+ $('forgotError').style.color='#067647';
+ $('forgotError').textContent='Password reset successfully. Please login with your new password.';
+ $('loginEC').value=ec;$('loginPass').value='';
+ setTimeout(closeForgotBox,1400);
+}
+
+function profileKey(ec){return 'upgbdp_profile_'+ec;}
+function readEmployeeProfile(ec){
+ try{return JSON.parse(localStorage.getItem(profileKey(ec))||'{}');}
+ catch(e){return {};}
+}
+function openProfileUpdate(){
+ if(!activeEC){return;}
+ const p=readEmployeeProfile(activeEC);
+ $('profileEmployeeEC').value=activeEC;
+ $('profileEmployeeName').value=p.name||'';
+ $('profileSOL').value=p.sol||'';
+ $('profileNewDOB').value='';
+ $('profileVerifyPass').value='';
+ $('profileUpdateError').style.color='';
+ $('profileUpdateError').textContent='';
+ $('profileUpdateBox').style.display='flex';
+}
+function closeProfileUpdate(){$('profileUpdateBox').style.display='none';}
+async function saveProfileUpdate(){
+ const name=$('profileEmployeeName').value.trim();
+ const sol=$('profileSOL').value.trim();
+ const dob=$('profileNewDOB').value;
+ const pass=$('profileVerifyPass').value;
+ if(!pass){$('profileUpdateError').textContent='Please enter your current password for verification.';return;}
+ if(sol && !/^\d{4}$/.test(sol)){$('profileUpdateError').textContent='If entered, SOL ID must contain exactly 4 digits.';return;}
+ const saved=localStorage.getItem(AUTH_PREFIX+activeEC);
+ const enteredHash=await hashPassword(pass);
+ const initialHash=await hashPassword('Bank@123');
+ if(saved ? enteredHash!==saved : enteredHash!==initialHash){
+  $('profileUpdateError').textContent='Password verification failed. Current password is incorrect.';return;
+ }
+ const oldProfile=readEmployeeProfile(activeEC);
+ const updatedProfile={...oldProfile};
+ if(name) updatedProfile.name=name;
+ if(sol) updatedProfile.sol=sol;
+ if(name || sol) localStorage.setItem(profileKey(activeEC),JSON.stringify(updatedProfile));
+ if(dob){
+  const dobDDMMYYYY=dob.slice(8,10)+dob.slice(5,7)+dob.slice(0,4);
+  const dobHash=await hashPassword('DOB:'+activeEC+':'+dobDDMMYYYY);
+  localStorage.setItem('upgbdp_dob_'+activeEC,dobHash);
+ }
+ $('signedInAs').textContent=profileBanner(activeEC);
+ $('profileUpdateError').style.color='#067647';
+ $('profileUpdateError').textContent='Entered details updated successfully. Blank fields were left unchanged.';
+ setTimeout(closeProfileUpdate,1500);
+}
+
+
+function openLoginHelp(){
+ const el=document.getElementById('loginHelpModal');
+ if(el) el.style.display='flex';
+}
+function closeLoginHelp(){
+ const el=document.getElementById('loginHelpModal');
+ if(el) el.style.display='none';
+}
+
+function logoutUser(){
+ sessionStorage.removeItem('upgbdp_active_ec');sessionStorage.removeItem('upgbdp_location');activeEC='';
+ $('appShell').style.display='none';$('loginGate').style.display='flex';
+ $('loginEC').value='';$('loginPass').value='';
+}
+function openPasswordBox(){
+ $('oldPass').value='';$('newPass').value='';$('confirmPass').value='';
+ $('changeError').textContent='';$('changePasswordBox').style.display='flex';
+}
+function closePasswordBox(){$('changePasswordBox').style.display='none';}
+async function saveNewPassword(){
+ const old=$('oldPass').value, fresh=$('newPass').value, confirm=$('confirmPass').value;
+ const key=AUTH_PREFIX+activeEC, saved=localStorage.getItem(key), initial=await hashPassword('Bank@123');
+ const oldHash=await hashPassword(old);
+ if(saved ? oldHash!==saved : oldHash!==initial){$('changeError').textContent='Current password is incorrect.';return;}
+ if(fresh.length<8){$('changeError').textContent='New password must be at least 8 characters.';return;}
+ if(fresh!==confirm){$('changeError').textContent='New password and confirmation do not match.';return;}
+ localStorage.setItem(key,await hashPassword(fresh));
+ $('changeError').style.color='#067647';$('changeError').textContent='Password changed on this browser/device.';
+ setTimeout(closePasswordBox,1000);
+}
+(function restoreSession(){
+ // Require a fresh location check on each page load; do not restore login silently.
+ const ec=sessionStorage.getItem('upgbdp_active_ec');
+ if(ec){
+  sessionStorage.removeItem('upgbdp_active_ec');
+  sessionStorage.removeItem('upgbdp_location');
+  activeEC='';
+ }
+})();
+
+
+function setSecurityFields(locationText){
+ const ec=activeEC||sessionStorage.getItem('upgbdp_active_ec')||'Not available';
+ const time=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'medium'});
+ const ecNode=document.getElementById('pdfEC'), timeNode=document.getElementById('pdfGeneratedAt'), locNode=document.getElementById('pdfLocation');
+ if(ecNode)ecNode.textContent=ec;
+ if(timeNode)timeNode.textContent=time;
+ if(locNode)locNode.textContent=locationText;
+}
+function formatLocation(pos){
+ const lat=pos.coords.latitude.toFixed(6), lon=pos.coords.longitude.toFixed(6), accuracy=Math.round(pos.coords.accuracy);
+ return `Latitude ${lat}, Longitude ${lon} (accuracy approx. ${accuracy} m)`;
+}
+
+function historyKey(){return 'upgbdp_history_'+activeEC;}
+function getHistory(){
+ try{return JSON.parse(localStorage.getItem(historyKey())||'[]');}
+ catch(e){return [];}
+}
+function snapshotStockStatement(){
+ const account=v('account').trim();
+ const grand=Array.from({length:9},(_,i)=>n('q'+(i+1))*n('r'+(i+1))).reduce((a,b)=>a+b,0);
+ const total=Math.max(0,grand-n('obsolete'));
+ const net=Math.max(0,total+n('debtor')-n('creditor'));
+ const margin=net*n('margin')/100;
+ const dp=Math.min(n('limit')||Infinity,Math.max(0,net-margin));
+ const items=[];
+ for(let i=1;i<=9;i++){
+  items.push({description:v('d'+i),quantity:v('q'+i),rate:v('r'+i),amount:n('q'+i)*n('r'+i)});
+ }
+ return {
+  id:Date.now().toString(),generatedAt:new Date().toISOString(),
+  employeeEC:activeEC,employeeName:(readEmployeeProfile(activeEC).name||''),
+  borrower:v('borrower'),account:account,branch:v('branch'),region:v('region'),
+  period:v('period'),business:$('business').selectedOptions[0]?.textContent||'',
+  stockLocation:v('location'),items:items,grand:grand,obsolete:n('obsolete'),
+  debtor:n('debtor'),creditor:n('creditor'),net:net,marginPercent:n('margin'),
+  marginAmount:margin,dp:dp,limit:n('limit'),
+  formData:(()=>{
+   const ids=['borrower','business','address','account','purpose','branch','region','period','location',
+    'obsolete','debtor','creditor','margin','limit','outstanding','branchvalue','insurance','expiry','verified','comments'];
+   const data={};
+   ids.forEach(id=>{const el=$(id);if(el)data[id]=el.value;});
+   for(let i=1;i<=9;i++){['d','q','r'].forEach(prefix=>{const el=$(`${prefix}${i}`);if(el)data[`${prefix}${i}`]=el.value;});}
+   return data;
+  })()
+ };
+}
+function saveGeneratedHistory(){
+ const record=snapshotStockStatement();
+ const records=getHistory();
+ records.unshift(record);
+ // Retain up to 500 records per employee/browser.
+ localStorage.setItem(historyKey(),JSON.stringify(records.slice(0,500)));
+ return record;
+}
+function openHistoryBox(){
+ if(!activeEC)return;
+ $('historyAccountFilter').value='';
+ $('historyBox').style.display='flex';
+ renderHistory();
+}
+function closeHistoryBox(){$('historyBox').style.display='none';}
+
+function redownloadHistoryPDF(recordId){
+ const record=getHistory().find(r=>String(r.id)===String(recordId));
+ if(!record){alert('Saved history record not found.');return;}
+ const ids=['borrower','business','address','account','purpose','branch','region','period','location',
+  'obsolete','debtor','creditor','margin','limit','outstanding','branchvalue','insurance','expiry','verified','comments'];
+ for(let i=1;i<=9;i++){['d','q','r'].forEach(prefix=>ids.push(`${prefix}${i}`));}
+ const savedCurrent={};
+ ids.forEach(id=>{const el=$(id);if(el){savedCurrent[id]=el.value;if(record.formData&&Object.prototype.hasOwnProperty.call(record.formData,id))el.value=record.formData[id];}});
+ // Backward compatibility for history created before full form snapshots were added.
+ if(!record.formData){
+  ['borrower','account','branch','region','period','location','obsolete','debtor','creditor','margin','limit'].forEach(id=>{
+   if($(id)&&record[id]!==undefined)$(id).value=record[id];
+  });
+  (record.items||[]).forEach((it,i)=>{const k=i+1;if($('d'+k))$('d'+k).value=it.description||'';if($('q'+k))$('q'+k).value=it.quantity||'';if($('r'+k))$('r'+k).value=it.rate||'';});
+ }
+ setSecurityFields('Reprinted from saved history; location is not recaptured.');
+ const restore=()=>{
+  ids.forEach(id=>{const el=$(id);if(el&&Object.prototype.hasOwnProperty.call(savedCurrent,id))el.value=savedCurrent[id];});
+  window.removeEventListener('afterprint',restore);
+ };
+ window.addEventListener('afterprint',restore);
+ window.print();
+ // Fallback for browsers that do not fire afterprint reliably.
+ setTimeout(restore,2000);
+}
+
+function renderHistory(){
+ const all=getHistory();
+ const filter=$('historyAccountFilter').value.trim().toLowerCase();
+ const records=all.filter(r=>!filter||String(r.account||'').toLowerCase().includes(filter));
+ $('historySummary').textContent=`${records.length} record(s) shown out of ${all.length} saved for EC ${activeEC}.`;
+ if(!records.length){
+  $('historyRecords').innerHTML='<p class="hint">No generated records found for this account number.</p>';
+  return;
+ }
+ $('historyRecords').innerHTML=records.map(r=>`
+  <div style="border:1px solid #d5dde5;border-radius:8px;padding:10px;margin:8px 0">
+   <div style="font-size:14px;line-height:1.7">
+    <div><b>Name:</b> ${esc(r.borrower||'Not entered')}</div>
+    <div><b>Account Number:</b> ${esc(r.account||'Not entered')}</div>
+    <div><b>Period:</b> ${esc(r.period||'Not entered')}</div>
+   </div>
+   <div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap">
+    <button type="button" class="primary" style="flex:1;min-width:145px" onclick="redownloadHistoryPDF('${esc(r.id)}')">Download PDF Again</button>
+    <button type="button" class="secondary" style="flex:1;min-width:100px" onclick="deleteHistoryRecord('${esc(r.id)}')">Delete</button>
+   </div>
+  </div>`).join('');
+}
+function deleteHistoryRecord(recordId){
+ const records=getHistory();
+ const record=records.find(r=>String(r.id)===String(recordId));
+ if(!record){alert('Saved statement not found.');return;}
+ const label=(record.borrower||'this statement')+' | A/c '+(record.account||'Not entered')+' | '+(record.period||'');
+ if(!confirm('Delete this saved statement permanently from this browser?\\n'+label))return;
+ const updated=records.filter(r=>String(r.id)!==String(recordId));
+ localStorage.setItem(historyKey(),JSON.stringify(updated));
+ renderHistory();
+}
+
+function generatePDF(){
+ if(!activeEC||!sessionStorage.getItem('upgbdp_active_ec')){
+  alert('Please login before generating the PDF.');
+  logoutUser();return;
+ }
+ saveGeneratedHistory();
+ setSecurityFields('Capturing location…');
+ if(!navigator.geolocation||!window.isSecureContext){
+  setSecurityFields('Location not available (open on HTTPS and allow browser location access)');
+  window.print();
+  return;
+ }
+ navigator.geolocation.getCurrentPosition(
+  pos=>{
+   const loc={latitude:pos.coords.latitude,longitude:pos.coords.longitude,accuracy:pos.coords.accuracy,capturedAt:new Date().toISOString()};
+   sessionStorage.setItem('upgbdp_location',JSON.stringify(loc));
+   setSecurityFields(formatLocation(pos));
+   window.print();
+  },
+  err=>{
+   let reason='Location unavailable';
+   if(err.code===err.PERMISSION_DENIED)reason='Location permission not granted';
+   if(err.code===err.TIMEOUT)reason='Location request timed out';
+   if(err.code===err.POSITION_UNAVAILABLE)reason='Device location unavailable';
+   setSecurityFields(reason+'; PDF generated without coordinates');
+   window.print();
+  },
+  {enableHighAccuracy:true,timeout:25000,maximumAge:0}
+ );
+}
+
+const $=id=>document.getElementById(id),v=id=>$(id).value,n=id=>Math.max(0,Number(v(id))||0),fmt=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+const businessItems={
+grocery:["Rice","Wheat / Atta","Pulses (Dal)","Edible Oil","Sugar","Tea / Coffee","Spices","Biscuits / Packaged Foods","Other Grocery Stock"],
+hardware:["Cement","TMT Steel Bars","Binding Wire","PVC Pipes & Fittings","Paints & Putty","Sanitaryware","Electrical Fittings","Plywood / Boards","Other Hardware"],
+medical:["Prescription Medicines","OTC Medicines","Surgical Items","Injectables","医 Consumables / Disposables","Ayurvedic Products","Baby Care Products","Medical Devices","Other Pharmacy Stock"],
+garments:["Men's Garments","Women's Garments","Kids' Garments","Sarees / Dress Materials","Readymade Shirts & Trousers","Winter Wear","Innerwear","Fabric / Cloth","Other Garments"],
+electronics:["Televisions","Refrigerators","Washing Machines","Air Conditioners","Fans / Coolers","Kitchen Appliances","Electrical Cables","Lighting / LED Products","Other Electronics"],
+auto:["Engine Parts","Clutch / Brake Parts","Filters","Tyres & Tubes","Batteries","Lubricants","Electrical / Lighting Parts","Body Parts","Other Spare Parts"],
+agri:["Urea Fertilizer","DAP / NPK Fertilizer","Other Fertilizers","Certified Seeds","Pesticides","Herbicides / Weedicides","Insecticides","Agricultural Implements","Other Agri Inputs"],
+dairy:["Milk","Paneer","Curd / Yogurt","Ghee / Butter","Cheese","Ice Cream","Milk Powder","Packaging Materials","Other Dairy Products"],
+restaurant:["Grains / Rice / Flour","Pulses","Edible Oil","Spices & Condiments","Vegetables","Dairy Ingredients","Frozen / Packaged Foods","Beverages","Other Food Inventory"],
+furniture:["Sofas / Seating","Beds / Cots","Tables","Chairs","Wardrobes","Plywood / MDF","Timber / Wood","Hardware & Fittings","Other Furniture"],
+mobile:["Smartphones","Feature Phones","Chargers / Adapters","USB Cables","Earphones / Headphones","Power Banks","Cases / Covers","Screen Protectors","Other Mobile Accessories"],
+general:["Trading Stock Item 1","Trading Stock Item 2","Trading Stock Item 3","Trading Stock Item 4","Trading Stock Item 5","Trading Stock Item 6","Trading Stock Item 7","Trading Stock Item 8","Other Stock"]
+};
+function build(){let h='';for(let i=1;i<=9;i++)h+=`<div class="items"><div><label>Item ${i} – Description</label><input id="d${i}" placeholder="Description"></div><div><label>Quantity</label><input id="q${i}" type="number" min="0" step="any"></div><div><label>Rate (₹)</label><input id="r${i}" type="number" min="0" step="any"></div></div>`;$('items').innerHTML=h;for(let i=1;i<=9;i++)['d','q','r'].forEach(k=>$(`${k}${i}`).addEventListener('input',calc));}
+function loadBusinessItems(){let list=businessItems[$('business').value]||businessItems.general;for(let i=1;i<=9;i++){ $('d'+i).value=list[i-1]||''; }calc();}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calc(){let grand=0,rows='';for(let i=1;i<=9;i++){let q=n('q'+i),r=n('r'+i),amt=q*r;grand+=amt;rows+=`<tr><td>${i}.</td><td>${esc(v('d'+i))}</td><td>${q||''}</td><td>${r?fmt(r):''}</td><td class="num">${amt?fmt(amt):''}</td></tr>`}$('printItems').innerHTML=rows;
+let total=Math.max(0,grand-n('obsolete')),net=Math.max(0,total+n('debtor')-n('creditor')),marg=net*n('margin')/100,dp=Math.min(n('limit')||Infinity,Math.max(0,net-marg));let put=(id,x)=>$(id).textContent=x;
+[['vGrand',fmt(grand)],['vObsolete',fmt(n('obsolete'))],['vTotal',fmt(total)],['vDebtor',fmt(n('debtor'))],['vCreditor',fmt(n('creditor'))],['vNet',fmt(net)],['vMarginPct',n('margin')],['vMargin',fmt(marg)],['vDP',fmt(dp)],['vDP2',fmt(dp)],['vDPWords',fmt(dp)],['vBorrower',v('borrower')],['vBorrower2',v('borrower')],['vAddress',v('address')],['vAccount',v('account')],['vPurpose',v('purpose')],['vBranch',v('branch')],['vRegion',v('region')],['vPeriod',v('period')],['vPeriod2',v('period')],['vLocation',v('location')],['vComments',v('comments')],['vBranchValue',fmt(n('branchvalue'))],['vInsurance',fmt(n('insurance'))],['vExpiry',v('expiry')]].forEach(([a,b])=>put(a,b))}
+function resetForm(){document.querySelectorAll('.panel input').forEach(i=>i.value='');calc()}
+build();document.querySelectorAll('.panel input:not([id^=d]):not([id^=q]):not([id^=r])').forEach(i=>i.addEventListener('input',calc));$('business').addEventListener('change',loadBusinessItems);loadBusinessItems();
+</script>
+
+
+
+<div id="loginHelpModal" style="display:none;position:fixed;inset:0;z-index:10020;background:#071d2dcc;align-items:center;justify-content:center;padding:18px">
+ <div class="login-card" style="max-width:280px;padding:16px;text-align:center">
+  <div style="font-size:12px;font-weight:600;color:#17466a">Sudhanshu Sagar</div>
+  <a href="tel:8868980068" style="display:block;text-decoration:none;color:#17466a;font-size:13px;font-weight:600;padding:5px">8868980068</a>
+  <button type="button" class="secondary" onclick="closeLoginHelp()" style="width:100%;margin-top:5px;padding:7px;font-size:11px">Close</button>
+ </div>
+</div>
+
+
+<script>
+(() => {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    });
+  }
+  let installPrompt = null;
+  const bar = document.getElementById('pwaInstallBar');
+  const installBtn = document.getElementById('pwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    if (bar) bar.style.display = 'flex';
+  });
+  if (installBtn) installBtn.addEventListener('click', async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    if (bar) bar.style.display = 'none';
+  });
+  window.addEventListener('appinstalled', () => {
+    if (bar) bar.style.display = 'none';
+  });
+})();
+</script>
+</body></html>
